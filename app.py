@@ -86,8 +86,8 @@ def ordonner(pts):
 # ---------------------------------------------------------------
 def resoudre_pulp():
     prob = pulp.LpProblem("PL", pulp.LpMaximize if sens == "Maximiser" else pulp.LpMinimize)
-    x1 = pulp.LpVariable("x1", lowBound=0)
-    x2 = pulp.LpVariable("x2", lowBound=0)
+    x1 = pulp.LpVariable("x1", 0, None)
+    x2 = pulp.LpVariable("x2", 0, None)
     prob += c1 * x1 + c2 * x2, "Z"
     for i, (a, b, s, r) in enumerate(constraints):
         expr = a * x1 + b * x2
