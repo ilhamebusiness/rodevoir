@@ -104,7 +104,7 @@ def resoudre_pulp():
 # ---------------------------------------------------------------
 # 4. Exécution
 # ---------------------------------------------------------------
-if st.button("Résoudre", type="primary"):
+if True:
     statut, v1, v2, z = resoudre_pulp()
 
     tab1, tab2 = st.tabs(["Approche graphique", "Résolution PuLP"])
@@ -193,5 +193,3 @@ if st.button("Résoudre", type="primary"):
                 st.success(f"Solution optimale : x1 = {v1:.4f}, x2 = {v2:.4f}, Z = {z:.4f}")
             elif statut == "Unbounded":
                 st.warning("Domaine non borné : la fonction objectif peut croître/décroître indéfiniment.")
-else:
-    st.info("Entre les données dans la barre latérale puis clique sur **Résoudre**.")
